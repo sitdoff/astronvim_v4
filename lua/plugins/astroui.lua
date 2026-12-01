@@ -11,6 +11,15 @@ return {
     -- change colorscheme
     -- colorscheme = "astrodark",
     colorscheme = "catppuccin-frappe",
+    lazygit = {
+      config = {
+        os = {
+          -- Hide the floating terminal before opening the file in the editor window.
+          open = [[nvim --server "$NVIM" --remote-expr 'execute("hide")' >/dev/null]]
+            .. [[ && nvim --server "$NVIM" --remote {{filename}}]],
+        },
+      },
+    },
     -- AstroUI allows you to easily modify highlight groups easily for any and all colorschemes
     highlights = {
       init = { -- this table overrides highlights in all themes
